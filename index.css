@@ -1,0 +1,681 @@
+/* ==========================================
+   Design System & Theme Variables
+   ========================================== */
+
+:root[data-theme="dark"] {
+	--bg-color: #0b0f19;
+	--text-main: #f8fafc;
+	--text-muted: #64748b;
+	--panel-bg: rgba(20, 26, 46, 0.65);
+	--border-color: rgba(255, 255, 255, 0.08);
+	--border-hover: rgba(255, 255, 255, 0.15);
+	--input-bg: rgba(13, 17, 30, 0.8);
+	--input-text: #e2e8f0;
+	--btn-outline: rgba(255, 255, 255, 0.1);
+	--btn-outline-hover: rgba(255, 255, 255, 0.2);
+	--btn-secondary: rgba(30, 41, 59, 0.8);
+	--btn-secondary-hover: rgba(51, 65, 85, 0.8);
+
+	/* Accent Colors */
+	--accent-color: #6366f1;
+	--accent-gradient: linear-gradient(135deg, #6366f1, #8b5cf6);
+	--accent-gradient-soft: rgba(99, 102, 241, 0.15);
+
+	/* JSON Nodes Colors */
+	--json-key: #38bdf8;
+	--json-string: #4ade80;
+	--json-number: #fb923c;
+	--json-boolean: #c084fc;
+	--json-null: #94a3b8;
+	--json-bracket: #94a3b8;
+	--json-index: #e2e8f0;
+	--json-connector: rgba(255, 255, 255, 0.1);
+
+	/* Search Highlights */
+	--search-match-bg: rgba(234, 179, 8, 0.25);
+	--search-match-border: rgba(234, 179, 8, 0.6);
+	--search-match-active-bg: #eab308;
+	--search-match-active-text: #0f172a;
+
+	/* UI states */
+	--shadow-sm: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
+	--shadow-lg: 0 20px 25px -5px rgba(0, 0, 0, 0.25), 0 8px 10px -6px rgba(0, 0, 0, 0.25);
+	--card-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+	--scrollbar-thumb: #334155;
+	--scrollbar-track: #0f172a;
+}
+
+:root[data-theme="light"] {
+	--bg-color: #f8fafc;
+	--text-main: #0f172a;
+	--text-muted: #64748b;
+	--panel-bg: rgba(255, 255, 255, 0.75);
+	--border-color: rgba(0, 0, 0, 0.08);
+	--border-hover: rgba(0, 0, 0, 0.15);
+	--input-bg: rgba(255, 255, 255, 0.9);
+	--input-text: #334155;
+	--btn-outline: rgba(0, 0, 0, 0.08);
+	--btn-outline-hover: rgba(0, 0, 0, 0.15);
+	--btn-secondary: rgba(241, 245, 249, 0.9);
+	--btn-secondary-hover: rgba(226, 232, 240, 0.9);
+
+	/* Accent Colors */
+	--accent-color: #4f46e5;
+	--accent-gradient: linear-gradient(135deg, #4f46e5, #7c3aed);
+	--accent-gradient-soft: rgba(79, 70, 229, 0.1);
+
+	/* JSON Nodes Colors */
+	--json-key: #0284c7;
+	--json-string: #16a34a;
+	--json-number: #ea580c;
+	--json-boolean: #9333ea;
+	--json-null: #64748b;
+	--json-bracket: #475569;
+	--json-index: #334155;
+	--json-connector: rgba(0, 0, 0, 0.08);
+
+	/* Search Highlights */
+	--search-match-bg: rgba(202, 138, 4, 0.2);
+	--search-match-border: rgba(202, 138, 4, 0.6);
+	--search-match-active-bg: #ca8a04;
+	--search-match-active-text: #ffffff;
+
+	/* UI states */
+	--shadow-sm: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px -1px rgba(0, 0, 0, 0.1);
+	--shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
+	--card-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.08);
+	--scrollbar-thumb: #cbd5e1;
+	--scrollbar-track: #f1f5f9;
+}
+
+/* ==========================================
+   Global Reset & Layout
+   ========================================== */
+
+body {
+	font-family: 'Inter', system-ui, -apple-system, sans-serif;
+	background-color: var(--bg-color);
+	color: var(--text-main);
+	transition: background-color 0.3s ease, color 0.3s ease;
+	overflow-x: hidden;
+	position: relative;
+}
+
+h1, h2, h3, h4, h5, h6 {
+	color: var(--text-main) !important;
+	transition: color 0.3s ease;
+}
+
+.text-muted {
+	color: var(--text-muted) !important;
+	transition: color 0.3s ease;
+}
+
+.text-body {
+	color: var(--text-main) !important;
+	transition: color 0.3s ease;
+}
+
+/* Form controls placeholder overrides */
+.form-control::placeholder,
+input::placeholder,
+textarea::placeholder,
+.form-control::-webkit-input-placeholder,
+input::-webkit-input-placeholder,
+textarea::-webkit-input-placeholder {
+	color: var(--text-muted) !important;
+	opacity: 0.55 !important;
+	transition: color 0.3s ease;
+}
+
+/* Background gradient blobs */
+.decor-circle {
+	position: absolute;
+	border-radius: 50%;
+	filter: blur(80px);
+	z-index: -1;
+	opacity: 0.15;
+	pointer-events: none;
+}
+
+.decor-1 {
+	width: 400px;
+	height: 400px;
+	background: radial-gradient(circle, #6366f1, #8b5cf6);
+	top: -100px;
+	right: -50px;
+}
+
+.decor-2 {
+	width: 300px;
+	height: 300px;
+	background: radial-gradient(circle, #0ea5e9, #38bdf8);
+	bottom: -50px;
+	left: -50px;
+}
+
+.main-layout {
+	height: 100vh;
+}
+
+@media (max-width: 991.98px) {
+	.main-layout {
+		height: auto;
+	}
+}
+
+/* ==========================================
+   Glassmorphism & Panels
+   ========================================== */
+
+.glassmorphic {
+	background: var(--panel-bg);
+	backdrop-filter: blur(12px);
+	-webkit-backdrop-filter: blur(12px);
+	border: 1px solid var(--border-color);
+	box-shadow: var(--card-shadow);
+	transition: border-color 0.3s ease, background-color 0.3s ease;
+}
+
+.header-panel {
+	border-radius: 16px;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+	width: 8px;
+	height: 8px;
+}
+
+::-webkit-scrollbar-track {
+	background: var(--scrollbar-track);
+}
+
+::-webkit-scrollbar-thumb {
+	background: var(--scrollbar-thumb);
+	border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+	background: var(--accent-color);
+}
+
+/* ==========================================
+   Typography & Accents
+   ========================================== */
+
+.bg-gradient-text {
+	background: var(--accent-gradient);
+	-webkit-background-clip: text;
+	-webkit-text-fill-color: transparent;
+	background-clip: text;
+	font-family: 'Outfit', sans-serif;
+	letter-spacing: -0.5px;
+}
+
+.logo-icon {
+	width: 40px;
+	height: 40px;
+	box-shadow: 0 4px 12px rgba(99, 102, 241, 0.4);
+}
+
+.bg-gradient-accent {
+	background: var(--accent-gradient);
+}
+
+.bg-gradient-accent-soft {
+	background: var(--accent-gradient-soft);
+}
+
+.text-panel-title {
+	font-family: 'Outfit', sans-serif;
+	letter-spacing: -0.2px;
+}
+
+.divider {
+	width: 1px;
+	height: 24px;
+	background-color: var(--border-color);
+}
+
+/* ==========================================
+   Buttons & Micro-interactions
+   ========================================== */
+
+.btn-gradient-accent {
+	background: var(--accent-gradient);
+	border: none;
+	box-shadow: 0 4px 10px rgba(99, 102, 241, 0.3);
+	transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+}
+
+.btn-gradient-accent:hover {
+	opacity: 0.95;
+	box-shadow: 0 6px 15px rgba(99, 102, 241, 0.4);
+}
+
+.btn-outline-custom {
+	background: transparent;
+	color: var(--text-main);
+	border: 1px solid var(--btn-outline);
+	transition: all 0.2s ease;
+}
+
+.btn-outline-custom:hover {
+	background: var(--btn-secondary);
+	border-color: var(--border-hover);
+	color: var(--text-main);
+}
+
+.btn-secondary-custom {
+	background: var(--btn-secondary);
+	color: var(--text-main);
+	border: 1px solid transparent;
+	transition: all 0.2s ease;
+}
+
+.btn-secondary-custom:hover {
+	background: var(--btn-secondary-hover);
+	color: var(--text-main);
+}
+
+.text-danger-hover:hover {
+	color: #ef4444 !important;
+	border-color: rgba(239, 68, 68, 0.2) !important;
+}
+
+.btn-scale:active {
+	transform: scale(0.95);
+}
+
+/* Theme Toggle Button */
+.btn-theme-toggle {
+	width: 40px;
+	height: 40px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	background: var(--btn-secondary);
+	border: 1px solid var(--border-color);
+	color: var(--text-main);
+	cursor: pointer;
+	transition: all 0.2s ease;
+}
+
+.btn-theme-toggle:hover {
+	transform: rotate(15deg);
+	background: var(--btn-secondary-hover);
+	border-color: var(--border-hover);
+}
+
+/* ==========================================
+   Left Panel: Editor & Textarea
+   ========================================== */
+
+.editor-container {
+	border: 1px solid var(--border-color);
+	background-color: var(--input-bg);
+	transition: border-color 0.3s ease, background-color 0.3s ease;
+	overflow: hidden;
+}
+
+.editor-container:focus-within {
+	border-color: var(--accent-color);
+	box-shadow: 0 0 0 3px var(--accent-gradient-soft);
+}
+
+.text-editor {
+	background: transparent !important;
+	color: var(--input-text) !important;
+	border: none !important;
+	border-radius: 0 !important;
+	resize: none;
+	height: 100%;
+	min-height: 250px;
+	font-family: 'Fira Code', monospace;
+	font-size: 14px;
+	line-height: 1.6;
+	padding: 16px;
+	box-shadow: none !important;
+}
+
+/* Drag and Drop Zone Overlay */
+.drop-zone-overlay {
+	position: absolute;
+	top: 0;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	background: rgba(11, 15, 25, 0.9);
+	border: 2px dashed var(--accent-color);
+	z-index: 10;
+	display: flex;
+	opacity: 0;
+	pointer-events: none;
+	transition: opacity 0.25s ease;
+}
+
+.editor-container.drag-over .drop-zone-overlay {
+	opacity: 1;
+	pointer-events: auto;
+}
+
+/* Validation status badges */
+.validation-status-badge {
+	background: var(--btn-secondary);
+	border-color: var(--border-color);
+	transition: all 0.3s ease;
+}
+
+.validation-status-badge.valid {
+	border-color: rgba(74, 222, 128, 0.3);
+	background: rgba(74, 222, 128, 0.08);
+	color: #4ade80;
+}
+
+.validation-status-badge.invalid {
+	border-color: rgba(244, 63, 94, 0.3);
+	background: rgba(244, 63, 94, 0.08);
+	color: #f43f5e;
+}
+
+/* ==========================================
+   Right Panel: Search & Controls
+   ========================================== */
+
+.search-panel {
+	background: var(--input-bg);
+	border-color: var(--border-color) !important;
+}
+
+.search-field {
+	background: transparent !important;
+	color: var(--text-main) !important;
+	border: none !important;
+	box-shadow: none !important;
+	font-size: 14px;
+}
+
+.search-icon {
+	position: absolute;
+	left: 16px;
+	top: 50%;
+	transform: translateY(-50%);
+	font-size: 14px;
+	pointer-events: none;
+}
+
+.btn-icon-nav {
+	width: 32px;
+	height: 32px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	border: none;
+	background: transparent;
+	color: var(--text-muted);
+	transition: all 0.2s ease;
+}
+
+.btn-icon-nav:hover:not(:disabled) {
+	background: var(--btn-secondary-hover);
+	color: var(--text-main);
+}
+
+.btn-icon-nav:disabled {
+	opacity: 0.35;
+	cursor: not-allowed;
+}
+
+/* Dropdown Menu customizations */
+.dropdown-menu {
+	background: var(--panel-bg);
+	backdrop-filter: blur(16px);
+	-webkit-backdrop-filter: blur(16px);
+	border-color: var(--border-color);
+}
+
+.dropdown-item {
+	color: var(--text-main);
+	transition: all 0.2s ease;
+}
+
+.dropdown-item:hover {
+	background: var(--btn-secondary-hover);
+	color: var(--text-main);
+}
+
+.dropdown-item input[type="checkbox"] {
+	border-color: var(--border-hover);
+	background-color: transparent;
+}
+
+.dropdown-item input[type="checkbox"]:checked {
+	background-color: var(--accent-color);
+	border-color: var(--accent-color);
+}
+
+/* ==========================================
+   Interactive JSON Tree Styling
+   ========================================== */
+
+.visualizer-content {
+	background: var(--input-bg);
+	border: 1px solid var(--border-color);
+	transition: border-color 0.3s ease, background-color 0.3s ease;
+	min-height: 350px;
+}
+
+.max-w-350 {
+	max-width: 350px;
+}
+
+.empty-icon-wrapper {
+	width: 80px;
+	height: 80px;
+	box-shadow: 0 8px 24px rgba(99, 102, 241, 0.15);
+}
+
+.tree-container {
+	font-family: 'Fira Code', monospace;
+	font-size: 14px;
+	line-height: 1.7;
+	color: var(--text-main);
+	user-select: text;
+}
+
+/* JSON node components */
+.json-node {
+	margin-left: 20px;
+	position: relative;
+	transition: background-color 0.2s ease;
+	padding: 1px 4px;
+	border-radius: 4px;
+}
+
+/* Connectors (Vertical nesting guide lines) */
+.json-node-collapsible>.json-node-children {
+	margin-left: 12px;
+	border-left: 1px dashed var(--json-connector);
+	padding-left: 14px;
+	position: relative;
+}
+
+/* Hover highlights for nodes */
+.json-node:hover {
+	background-color: rgba(99, 102, 241, 0.04);
+}
+
+/* Collapsible toggle arrow */
+.json-toggle-icon {
+	display: inline-block;
+	cursor: pointer;
+	width: 16px;
+	height: 16px;
+	line-height: 16px;
+	text-align: center;
+	color: var(--text-muted);
+	transition: transform 0.2s ease-in-out, color 0.2s ease;
+	margin-left: -18px;
+	position: absolute;
+	left: 0;
+	top: 4px;
+}
+
+.json-toggle-icon:hover {
+	color: var(--text-main);
+}
+
+.json-node-collapsible.collapsed>.json-toggle-icon {
+	transform: rotate(-90deg);
+}
+
+.json-node-collapsible.collapsed>.json-node-children {
+	display: none !important;
+}
+
+/* Collapsed placeholder */
+.json-collapsed-text {
+	color: var(--text-muted);
+	font-style: italic;
+	font-size: 12px;
+	cursor: pointer;
+	display: none;
+}
+
+.json-node-collapsible.collapsed>.json-collapsed-text {
+	display: inline;
+}
+
+/* Key and values markup styling */
+.json-key {
+	color: var(--json-key);
+	font-weight: 500;
+	margin-right: 4px;
+	word-break: break-all;
+}
+
+.json-value-string {
+	color: var(--json-string);
+	word-break: break-all;
+}
+
+.json-value-number {
+	color: var(--json-number);
+}
+
+.json-value-boolean {
+	color: var(--json-boolean);
+	font-weight: 600;
+}
+
+.json-value-null {
+	color: var(--json-null);
+	font-style: italic;
+	font-weight: 500;
+}
+
+.json-bracket {
+	color: var(--json-bracket);
+	font-weight: 500;
+}
+
+.json-index {
+	color: var(--json-index);
+	opacity: 0.6;
+	margin-right: 6px;
+	font-size: 12px;
+}
+
+/* Meta Data Type badge (the visualizer property + data type visualizer) */
+.json-type-badge {
+	font-size: 10px;
+	padding: 1px 6px;
+	border-radius: 4px;
+	margin-left: 8px;
+	font-weight: 500;
+	background: var(--btn-secondary);
+	color: var(--text-muted);
+	border: 1px solid var(--border-color);
+	opacity: 0;
+	transition: opacity 0.2s ease;
+}
+
+.json-node:hover>.json-type-badge,
+.json-node:hover>.json-node-header>.json-type-badge {
+	opacity: 1;
+}
+
+/* Copy node button */
+.btn-copy-node {
+	border: none;
+	background: transparent;
+	color: var(--text-muted);
+	font-size: 11px;
+	padding: 0 4px;
+	margin-left: 6px;
+	opacity: 0;
+	transition: opacity 0.2s ease, color 0.2s ease;
+	cursor: pointer;
+}
+
+.json-node:hover>.btn-copy-node,
+.json-node:hover>.json-node-header>.btn-copy-node {
+	opacity: 1;
+}
+
+.btn-copy-node:hover {
+	color: var(--accent-color);
+}
+
+/* ==========================================
+   Search Highlight Styling
+   ========================================== */
+
+/* Match marker */
+mark.search-match {
+	background-color: var(--search-match-bg);
+	border-bottom: 2px solid var(--search-match-border);
+	color: inherit;
+	padding: 0;
+	border-radius: 1px;
+	box-shadow: 0 0 4px var(--search-match-bg);
+	transition: all 0.2s ease;
+}
+
+/* Currently active match */
+mark.search-match-active {
+	background-color: var(--search-match-active-bg) !important;
+	color: var(--search-match-active-text) !important;
+	border-bottom: 2px solid #ca8a04 !important;
+	box-shadow: 0 0 10px rgba(234, 179, 8, 0.8) !important;
+	font-weight: 600;
+	transform: scale(1.05);
+	display: inline-block;
+}
+
+/* ==========================================
+   Toast Notification Styles
+   ========================================== */
+
+.toast-container {
+	z-index: 1060;
+}
+
+#toast-notification {
+	background: var(--panel-bg);
+	backdrop-filter: blur(12px);
+	-webkit-backdrop-filter: blur(12px);
+	border: 1px solid var(--border-color);
+	color: var(--text-main);
+}
+
+#toast-notification.bg-success {
+	background: rgba(22, 163, 74, 0.9) !important;
+	color: #fff !important;
+}
+
+#toast-notification.bg-danger {
+	background: rgba(220, 38, 38, 0.9) !important;
+	color: #fff !important;
+}
