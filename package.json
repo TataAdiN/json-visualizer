@@ -1,0 +1,27 @@
+{
+  "name": "json-visualizer",
+  "version": "1.0.0",
+  "description": "A premium, interactive, lightweight client-side **JSON Visualizer** designed with HTML5, vanilla CSS3, Bootstrap 5, and vanilla JavaScript. This tool allows developers and users to quickly parse, check, format, and search through JSON objects and arrays in a modern, glassmorphic layout.",
+  "main": "app.js",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "type-check": "vue-tsc --noEmit",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/TataAdiN/json-visualizer.git"
+  },
+  "keywords": [],
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/TataAdiN/json-visualizer/issues"
+  },
+  "homepage": "https://github.com/TataAdiN/json-visualizer#readme",
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^6.1.1",
+    "vite": "^8.4.2"
+  }
+}
